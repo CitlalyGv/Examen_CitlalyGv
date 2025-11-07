@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Examen 2do Parcial</title>
+<style>
+  body { font-family: Arial; text-align: center; margin-top: 50px; }
+  .oculto { display: none; }
+  input, button { margin: 5px; padding: 8px; }
+  .correcta { color: green; font-weight: bold; }
+  .incorrecta { color: red; font-weight: bold; }
+</style>
+</head>
+<body>
+
+<h2>Examen 2do Parcial</h2>
+
+<div id="login">
+  <input type="text" id="nombre" placeholder="Nombre completo"><br>
+  <input type="text" id="usuario" placeholder="Usuario"><br>
+  <input type="password" id="password" placeholder="Contraseña"><br>
+  <button onclick="validar()">Acceder</button>
+</div>
+
+<div id="cuestionario" class="oculto">
+  <h3 id="bienvenida"></h3>
+  <form id="quiz">
+    <p>1️⃣ ¿Qué significa HTML?</p>
+    <label><input type="radio" name="p1" value="a"> Un lenguaje de programación</label><br>
+    <label><input type="radio" name="p1" value="b"> Lenguaje de marcado</label><br><br>
+
+    <p>2️⃣ ¿Qué hace CSS?</p>
+    <label><input type="radio" name="p2" value="a"> Da estilo a las páginas web</label><br>
+    <label><input type="radio" name="p2" value="b"> Ejecuta funciones del servidor</label><br><br>
+
+    <p>3️⃣ ¿Qué es PHP?</p>
+    <label><input type="radio" name="p3" value="a"> Lenguaje del servidor</label><br>
+    <label><input type="radio" name="p3" value="b"> Sistema operativo</label><br><br>
+
+    <p>4️⃣ Extensión de PHP:</p>
+    <label><input type="radio" name="p4" value="a"> .php</label><br>
+    <label><input type="radio" name="p4" value="b"> /.hp</label><br><br>
+
+    <p>5️⃣ Etiqueta para CSS en HTML:</p>
+    <label><input type="radio" name="p5" value="a">&lt;style&gt;</label><br>
+    <label><input type="radio" name="p5" value="b">&lt;script&gt;</label><br><br>
+
+    <p>6️⃣ ¿Qué significa JS?</p>
+    <label><input type="radio" name="p6" value="a"> JavaScript</label><br>
+    <label><input type="radio" name="p6" value="b"> JavaSoft</label><br><br>
+
+    <p>7️⃣ ¿Qué etiqueta se usa para enlaces en HTML?</p>
+    <label><input type="radio" name="p7" value="a">&lt;a&gt;</label><br>
+    <label><input type="radio" name="p7" value="b">&lt;link&gt;</label><br><br>
+
+    <p>8️⃣ ¿Qué propiedad de CSS cambia el color del texto?</p>
+    <label><input type="radio" name="p8" value="a"> color</label><br>
+    <label><input type="radio" name="p8" value="b"> background-color</label><br><br>
+
+    <button type="button" onclick="calificar()">Enviar respuestas</button>
+  </form>
+</div>
+
+<div id="resultado" class="oculto">
+  <h3>Resultado</h3>
+  <p id="detalle"></p>
+  <button onclick="reiniciar()">Volver al inicio</button>
+</div>
+
+<script>
+function validar() {
+  const usuario = document.getElementById("usuario").value;
+  const pass = document.getElementById("password").value;
+  const nombre = document.getElementById("nombre").value;
+
+  if (usuario === "admin" && pass === "1234" && nombre.trim() !== "") {
+    document.getElementById("login").style.display = "none";
+    document.getElementById("cuestionario").style.display = "block";
+    document.getElementById("bienvenida").innerText = "Bienvenid@, " + nombre;
+  } else {
+    alert("Usuario o contraseña incorrectos");
+  }
+}
+
+function calificar() {
+  const correctas = {
+    p1: "b",
+    p2: "a",
+    p3: "a",
+    p4: "a",
+    p5: "a",
+    p6: "a",
+    p7: "a",
+    p8: "a"
+  };
+
+  let puntos = 0;
+
+  for (let p in correctas) {
+    const opciones = document.getElementsByName(p);
+    opciones.forEach(op => {
+      const label = op.parentElement;
+      label.classList.remove("correcta", "incorrecta");
+
+      if (op.checked) {
+        if (op.value === correctas[p]) {
+          puntos++;
+          label.classList.add("correcta");
+        } else {
+          label.classList.add("incorrecta");
+        }
+      }
+    });
+  }
+
+  const calificacion = (puntos / 8) * 100;
+  document.getElementById("detalle").innerText =
+    `Respuestas correctas: ${puntos}/8\nCalificación: ${calificacion.toFixed(1)}%\n¡Bien hecho, camarada!`;
+
+  document.getElementById("resultado").style.display = "block";
+}
+
+function reiniciar() {
+  location.reload();
+}
+</script>
+
+</body>
+</html>
